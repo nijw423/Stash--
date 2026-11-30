@@ -1,6 +1,6 @@
-name: Codex Routing - 2026.11.30
-desc: Fixed US AI and Amazon; Singapore finance paused until a Singapore node returns.
-version: '2026.11.30.1'
+name: Codex Routing - 2026.11.30.2
+desc: Tested Japan and US video and web routes; Singapore finance paused.
+version: '2026.11.30.2'
 
 # Replace the full group list so subscription defaults cannot add stale candidates.
 proxy-groups: #!replace
@@ -18,6 +18,8 @@ proxy-groups: #!replace
   - name: CODEX-YOUTUBE
     type: url-test
     proxies:
+      - "🇯🇵日本3号-0.1倍率"
+      - "🇯🇵AWS日本4号"
       - "🇺🇸美国ai-0.1倍率"
       - "🇺🇸美国凤凰城专线4-0.1倍率"
       - "🇺🇸美国凤凰城专线2-0.1倍率"
@@ -94,6 +96,8 @@ proxy-groups: #!replace
   - name: 故障转移
     type: fallback
     proxies:
+      - "🇯🇵AWS日本4号"
+      - "🇯🇵AWS日本1号"
       - "🇺🇸美国ai-0.1倍率"
       - "🇺🇸美国4号-0.1倍率"
       - "🇺🇸美国5号-0.1倍率"
