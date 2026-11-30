@@ -1,6 +1,6 @@
-name: Codex Routing - 2026.11.20
-desc: Fixed US AI and Amazon, fixed-region finance, tested web and video routes.
-version: '2026.11.20.1'
+name: Codex Routing - 2026.11.30
+desc: Fixed US AI and Amazon; Singapore finance paused until a Singapore node returns.
+version: '2026.11.30.1'
 
 # Replace the full group list so subscription defaults cannot add stale candidates.
 proxy-groups: #!replace
@@ -36,10 +36,9 @@ proxy-groups: #!replace
 
   - name: CODEX-FIN-SG
     type: select
+    # No Singapore exit in the current subscription. Do not use another region.
     proxies:
-      - "🇸🇬新加坡专线"
-      - "🇸🇬新加坡专线2"
-      - "🇸🇬新加坡专线3"
+      - REJECT
 
   - name: CODEX-FIN-US
     type: select
@@ -65,7 +64,6 @@ proxy-groups: #!replace
       - "🇯🇵日本1号-0.1倍率"
       - "🇯🇵日本6号-0.1倍率"
       - "🇯🇵日本3号-0.1倍率"
-      - "🇸🇬新加坡专线"
       - "🇺🇸美国ai-0.1倍率"
       - "🇺🇸美国凤凰城专线4-0.1倍率"
     url: https://www.gstatic.com/generate_204
