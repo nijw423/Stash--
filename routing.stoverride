@@ -1,6 +1,6 @@
-name: Codex Routing - 2026.12.14.1
-desc: Schwab uses a manual Japan-first group with Hong Kong and US backups.
-version: '2026.12.14.1'
+name: Codex Routing - 2026.12.14.2
+desc: YouTube shares Google's selected exit by default; Schwab keeps its Japan-first group.
+version: '2026.12.14.2'
 
 # Replace the full group list so subscription defaults cannot add stale candidates.
 proxy-groups: #!replace
@@ -15,19 +15,13 @@ proxy-groups: #!replace
     interval: 300
     lazy: true
 
-  - name: CODEX-YOUTUBE
-    type: url-test
+  - name: CODEX-YOUTUBE-FIXED
+    type: select
     proxies:
-      - "🇯🇵日本3号-0.1倍率"
+      - CODEX-AI
       - "🇯🇵AWS日本4号"
-      - "🇺🇸美国ai-0.1倍率"
-      - "🇺🇸美国凤凰城专线4-0.1倍率"
-      - "🇺🇸美国凤凰城专线2-0.1倍率"
-      - "🇺🇸美国ai解锁-0.1倍率"
-    url: https://www.youtube.com/generate_204
-    interval: 180
-    tolerance: 100
-    lazy: true
+      - "🇯🇵日本3号-0.1倍率"
+    interval: -1
 
   - name: CODEX-FIN-HK
     type: select
@@ -128,11 +122,11 @@ http:
 
 rules:
   # Put video endpoints before the broad Google rules below.
-  - DOMAIN-SUFFIX,youtube.com,CODEX-YOUTUBE
-  - DOMAIN-SUFFIX,youtu.be,CODEX-YOUTUBE
-  - DOMAIN-SUFFIX,ytimg.com,CODEX-YOUTUBE
-  - DOMAIN-SUFFIX,googlevideo.com,CODEX-YOUTUBE
-  - DOMAIN-SUFFIX,youtubei.googleapis.com,CODEX-YOUTUBE
+  - DOMAIN-SUFFIX,youtube.com,CODEX-YOUTUBE-FIXED
+  - DOMAIN-SUFFIX,youtu.be,CODEX-YOUTUBE-FIXED
+  - DOMAIN-SUFFIX,ytimg.com,CODEX-YOUTUBE-FIXED
+  - DOMAIN-SUFFIX,googlevideo.com,CODEX-YOUTUBE-FIXED
+  - DOMAIN-SUFFIX,youtubei.googleapis.com,CODEX-YOUTUBE-FIXED
   - DOMAIN-SUFFIX,gemini.google.com,CODEX-AI
   - DOMAIN-SUFFIX,bard.google.com,CODEX-AI
   - DOMAIN-SUFFIX,aistudio.google.com,CODEX-AI
