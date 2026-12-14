@@ -1,6 +1,6 @@
-name: Codex Routing - 2026.11.30.2
-desc: Tested Japan and US video and web routes; Singapore finance paused.
-version: '2026.11.30.2'
+name: Codex Routing - 2026.12.14.1
+desc: Schwab uses a manual Japan-first group with Hong Kong and US backups.
+version: '2026.12.14.1'
 
 # Replace the full group list so subscription defaults cannot add stale candidates.
 proxy-groups: #!replace
@@ -48,6 +48,13 @@ proxy-groups: #!replace
       - "🇺🇸美国凤凰城专线-0.1倍率"
       - "🇺🇸美国凤凰城专线2-0.1倍率"
       - "🇺🇸美国凤凰城专线3-0.1倍率"
+
+  - name: CODEX-SCHWAB
+    type: select
+    proxies:
+      - "🇯🇵AWS日本2号"
+      - "🇭🇰香港家宽专线"
+      - "🇺🇸美国1号-0.1倍率"
 
   - name: CODEX-AMAZON-US
     type: select
@@ -148,9 +155,9 @@ rules:
   - DOMAIN-SUFFIX,hsbc.com.hk,CODEX-FIN-HK
   - DOMAIN-SUFFIX,hsbc.com.sg,CODEX-FIN-SG
   - DOMAIN-SUFFIX,us.hsbc.com,CODEX-FIN-US
-  - DOMAIN-SUFFIX,schwab.com,CODEX-FIN-US
-  - DOMAIN-SUFFIX,schwabcdn.com,CODEX-FIN-US
-  - DOMAIN-SUFFIX,thinkorswim.com,CODEX-FIN-US
+  - DOMAIN-SUFFIX,schwab.com,CODEX-SCHWAB
+  - DOMAIN-SUFFIX,schwabcdn.com,CODEX-SCHWAB
+  - DOMAIN-SUFFIX,thinkorswim.com,CODEX-SCHWAB
   - DOMAIN-SUFFIX,interactivebrokers.com,CODEX-FIN-US
   - DOMAIN-SUFFIX,ibkr.com,CODEX-FIN-US
   - DOMAIN-SUFFIX,amazon.com,CODEX-AMAZON-US
