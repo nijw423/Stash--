@@ -1,6 +1,6 @@
-name: Codex Routing - 2026.12.14.2
-desc: YouTube shares Google's selected exit by default; Schwab keeps its Japan-first group.
-version: '2026.12.14.2'
+name: Codex Routing - 2026.12.17.1
+desc: YouTube and Google Search share an automatic US/JP route; Schwab stays manual.
+version: '2026.12.17.1'
 
 # Replace the full group list so subscription defaults cannot add stale candidates.
 proxy-groups: #!replace
@@ -15,13 +15,24 @@ proxy-groups: #!replace
     interval: 300
     lazy: true
 
-  - name: CODEX-YOUTUBE-FIXED
+  - name: CODEX-WEB-VIDEO
     type: select
     proxies:
+      - CODEX-WEB-VIDEO-AUTO
       - CODEX-AI
+      - "🇺🇸美国ai-0.1倍率"
       - "🇯🇵AWS日本4号"
-      - "🇯🇵日本3号-0.1倍率"
     interval: -1
+
+  - name: CODEX-WEB-VIDEO-AUTO
+    type: url-test
+    proxies:
+      - "🇺🇸美国ai-0.1倍率"
+      - "🇯🇵AWS日本4号"
+    url: https://www.google.com/generate_204
+    interval: 600
+    tolerance: 150
+    lazy: true
 
   - name: CODEX-FIN-HK
     type: select
@@ -121,12 +132,14 @@ http:
     - '-youtubeembeddedplayer.googleapis.com'
 
 rules:
-  # Put video endpoints before the broad Google rules below.
-  - DOMAIN-SUFFIX,youtube.com,CODEX-YOUTUBE-FIXED
-  - DOMAIN-SUFFIX,youtu.be,CODEX-YOUTUBE-FIXED
-  - DOMAIN-SUFFIX,ytimg.com,CODEX-YOUTUBE-FIXED
-  - DOMAIN-SUFFIX,googlevideo.com,CODEX-YOUTUBE-FIXED
-  - DOMAIN-SUFFIX,youtubei.googleapis.com,CODEX-YOUTUBE-FIXED
+  # Keep video and Google Search on the same selected exit.
+  - DOMAIN-SUFFIX,youtube.com,CODEX-WEB-VIDEO
+  - DOMAIN-SUFFIX,youtu.be,CODEX-WEB-VIDEO
+  - DOMAIN-SUFFIX,ytimg.com,CODEX-WEB-VIDEO
+  - DOMAIN-SUFFIX,googlevideo.com,CODEX-WEB-VIDEO
+  - DOMAIN-SUFFIX,youtubei.googleapis.com,CODEX-WEB-VIDEO
+  - DOMAIN,google.com,CODEX-WEB-VIDEO
+  - DOMAIN,www.google.com,CODEX-WEB-VIDEO
   - DOMAIN-SUFFIX,gemini.google.com,CODEX-AI
   - DOMAIN-SUFFIX,bard.google.com,CODEX-AI
   - DOMAIN-SUFFIX,aistudio.google.com,CODEX-AI
